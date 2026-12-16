@@ -28,6 +28,7 @@ whiteboard, build the HTML board.
   found; a "current step" card; live readouts of changing quantities
   (for example `p_x`, `E`).
 
+- **Phone view — nothing essential at the bottom:** step card and buttons at the top, givens panel opens from the top, equations list ends with ≈130 px of empty space. Shared pages inside WhatsApp/iOS can hide the bottom ~100 px. (User review, 2026-11-25.)
 - **Roomy line spacing:** ≈0.26em above and below each equation line (≈0.34em on a phone); frames never touch the next line. (User review, 2026-11-25.)
 - **General formulas in a red frame:** a symbols-only equation used before numbers are put into it (e.g. v² = v₀² + 2aΔx) is framed in red (#FC6255); the final answer is framed in green. (User rule, 2026-11-25.)
 - **The solution comes after the animation:** each step's equations fade in only once its animation has finished. (User rule, 2026-11-25.)

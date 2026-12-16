@@ -1,0 +1,46 @@
+# Question (picture, Hebrew): m1 on a rough slope, string over a fixed pulley to a
+# movable pulley m2 (with mass); over m2 a string from the floor to m3.
+# F(t) = 4.9 t pulls m1 down the slope; at t = 0 m1 gets v0 up the slope.
+# Drawn as: PhysicsAid expermients/pulley_slope_ft/ (Manim + whiteboard + compare.html)
+#           BlenderPhysics models/pulley_slope_ft/ (Blender)
+# Exact numbers and geometry: PhysicsAid expermients/pulley_slope_ft/physics.py
+
+title: slope, movable pulley and F(t)
+source: picture (Hebrew exam figure)
+view: 2d-front
+frame: { width: 27.4, height: 15.4 }   # metres, real scale (m3 drops 2x what m1 rises)
+
+objects:
+  - { id: floor,   kind: floor, at: [0, 0] }
+  - { id: tower,   kind: slope, angle: 36.37, foot: [0, 8.3], length: 7.2, on_block: true }
+  - { id: pulley1, kind: pulley, fixed: true, radius: 0.3, on_rod_from: tower_top }
+  - { id: m1, kind: block, label: "m_1", on: tower, size: { along: 1.1, across: 0.7 } }
+  - { id: m2, kind: pulley, movable: true, label: "m_2", radius: 0.45, color: body }
+  - { id: m3, kind: block, label: "m_3", size: { width: 1.0, height: 0.7 } }
+  - { id: s1, kind: string, from: m1, over: pulley1, to: m2_axle }
+  - { id: s2, kind: string, from: floor, over: m2, to: m3 }
+
+vectors:
+  - { on: m1, quantity: force, along: tower, sense: down, label: "F(t)" }
+  - { on: m1, quantity: force, along: tower, label: "f_k / f_s", at: contact }
+  - { on: m1, quantity: velocity, along: tower, label: "\\vec v_1" }
+  - { on: m2, quantity: velocity, direction: [0, -1], label: "\\vec v_2" }
+  - { on: m3, quantity: velocity, direction: [0, -1], label: "\\vec v_3" }   # v3 = 2 v2
+
+motion:
+  constraint: "m1 up the slope by s -> m2 down by s -> m3 down by 2s"
+  equations: "(m1 + m2 + 4 m3) a = (m2 + 2 m3) g - m1 g sin(alpha) - F(t) - f"
+  parameters: { g: 9.8, m1: 3, m2: 1, m3: 1.5, alpha: 36.37, mu_s: 0.75, mu_k: 0.5, F: "4.9 t", v0: 0.5 }
+  notes: "v0 is not given in the question; 0.5 m/s chosen by Marianna (2026-11-23)"
+  events:
+    - "t = 4.51 s: m1 stops after rising 4.86 m (kinetic friction down the slope until then)"
+    - "4.51 s - 8.07 s: at rest, static friction holds (|f_s| <= mu_s N = 17.75 N)"
+    - "t = 8.07 s: F(t) wins, m1 slides down (kinetic friction up the slope)"
+    - "t = 11.06 s: m1 back at its start"
+
+steps:
+  - draw: [floor, tower, pulley1]
+  - draw: [m1, m2, m3, s1, s2]
+  - draw: [vectors]
+  - draw: [cards: stage, givens, equation, unknowns, readouts]
+  - animate: stages 1-3 (real time)

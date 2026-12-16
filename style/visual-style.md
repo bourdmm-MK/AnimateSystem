@@ -148,6 +148,12 @@ Marianna's preferences from review rounds (2026-11-23, collision_pi reel):
 
 ## Motion and timing
 
+- **Target rule** (user review 2026-12-02): when a calculated value goes onto the drawing, a **copy of that value** lifts off
+  from where it is written in the equation and moves to its place (Manim: `TransformFromCopy`, or a copy with
+  `generate_target` / `MoveToTarget`). Never the whole line, never from the line's centre, never a pop-in.
+- Order: scene → rest → animation → calculation → result onto the drawing. Only values needed later, or final answers, go there.
+- An axis lying along a rope or wire is drawn above it (still behind bodies and vectors).
+
 - **One change at a time.** When a run ends, the result appears first (a
   noticeable pop), **holds about 1 s**, then disappears as the next setting (e.g. a
   new M/m) appears. Never change the result and the setting in the same moment.
